@@ -1,0 +1,77 @@
+package ass4oops;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+class AuditLog {
+    private String user;
+    private String action;
+    private String timestamp;
+    public AuditLog(String user, String action) {
+        this.user = user;
+        this.action = action;
+        this.timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    }
+    public String getUser() {
+        return user;
+    }
+    public String getAction() {
+        return action;
+    }
+    public String getTimestamp() {
+        return timestamp;
+    }
+}
+class AuditLogger {
+    private List<AuditLog> logs = new ArrayList<>();
+    public void log(String user, String action) {
+        AuditLog log = new AuditLog(user, action);
+        logs.add(log);
+        System.out.println("Logged: " + user + " - " + action);
+    }
+    public void showLogs() {
+        System.out.println("\n------------------ Audit Table ------------------");
+        System.out.printf("%-10s | %-15s | %-20s\n", "User", "Action", "Timestamp");
+        System.out.println("-------------------------------------------------");
+        for (AuditLog log : logs) {
+            System.out.printf("%-10s | %-15s | %-20s\n", log.getUser(), log.getAction(), log.getTimestamp());
+        }
+        System.out.println("-------------------------------------------------");
+    }
+}
+class UserOperation {
+    private AuditLogger auditLogger;
+
+    public UserOperation(AuditLogger auditLogger) {
+        this.auditLogger = auditLogger;
+    }
+    public void create(String user, String item) {
+        System.out.println(user + " created " + item);
+        auditLogger.log(user, "CREATE " + item);
+    }
+    public void read(String user, String item) {
+        System.out.println(user + " read " + item);
+        auditLogger.log(user, "READ " + item);
+    }
+    public void update(String user, String item) {
+        System.out.println(user + " updated " + item);
+        auditLogger.log(user, "UPDATE " + item);
+    }
+    public void delete(String user, String item) {
+        System.out.println(user + " deleted " + item);
+        auditLogger.log(user, "DELETE " + item);
+    }
+}
+public class AuditLoggingDemo {
+    public static void main(String[] args) {
+        AuditLogger auditLogger = new AuditLogger();
+        UserOperation userOps = new UserOperation(auditLogger);
+        userOps.create("Alice", "Document1");
+        userOps.read("Bob", "Document1");
+        userOps.update("Alice", "Document1");
+        userOps.delete("Bob", "Document1");
+        auditLogger.showLogs();
+        System.out.println("Indhu");
+        System.out.println("2117240070117");
+    }
+}
